@@ -96,3 +96,11 @@ class TestCase(unittest.TestCase):
             mock_get.assert_called_with('url',
                                         params={'verb': 'ListRecords'})
             self.assertEqual(4, mock_get.call_count)
+
+    def test_pass_empty_response(self):
+        mock_response = Mock(text=u'', content='', status_code=200)
+        mock_get = Mock(return_value=mock_response)
+        with patch('sickle.app.requests.get', mock_get):
+            sickle = Sickle('url')
+            sickle.ListRecords()
+            self.assertEqual(1, mock_get.call_count)

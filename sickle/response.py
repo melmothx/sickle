@@ -34,7 +34,7 @@ class OAIResponse(object):
     @property
     def xml(self):
         """The server's response as parsed XML."""
-        return etree.XML(self.http_response.content,
+        return etree.XML(self.http_response.content or '<xml />',
                          parser=XMLParser)
 
     def __repr__(self):
